@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test Failures</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px; color: #1f2328; background: #fff; }
+  h1 { font-size: 22px; } h2 { font-size: 18px; margin-bottom: 4px; }
+  .meta { color: #59636e; font-size: 13px; margin-top: 0; }
+  section { border-top: 1px solid #d1d9e0; padding-top: 12px; margin-top: 20px; }
+  pre { background: #f6f8fa; padding: 12px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; }
+  .offline { background: #fff8c5; border: 1px solid #d4a72c; padding: 8px 12px; }
+  img { max-width: 100%; border: 1px solid #d1d9e0; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Playwright test failures</h1>
+<p>Passed: 0 | Failed: 23 | Flaky: 0 | Skipped: 0</p>
+<p class="meta">Screenshots and errors only (passwords masked). The full report with traces is in the run's playwright-report artifact.</p>
+
+  <section>
+    <h2>LOC-001 | New localite signs up and is verified by an admin</h2>
+    <p class="meta">auth/localite-signup-and-verify.spec.ts · setup</p>
+    
+    <pre>Error: Step &quot;Sign up as a new Localite&quot; failed: locator.hover: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByText(&#39;Sign Up&#39;, { exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/localite-signup-and-verify.spec.ts:24:3
+[cause]: TimeoutError: locator.hover: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByText(&#39;Sign Up&#39;, { exact: true })
+
+    at SignupPage.openLocaliteSignupFromHome (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/signup-page.ts:145:33)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/localite-signup-and-verify.spec.ts:25:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/localite-signup-and-verify.spec.ts:24:3</pre>
+    <a href="img/1-1.png"><img src="img/1-1.png" alt="Screenshot of LOC-001 | New localite signs up and is verified by an admin"></a>
+  </section>
+
+  <section>
+    <h2>AUTH-003 | Traveler can complete the signup process</h2>
+    <p class="meta">auth/traveler-signup.spec.ts · setup</p>
+    
+    <pre>Error: Step &quot;Submit the signup form&quot; failed: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;button&#39;, { name: /^sign up$/i })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/traveler-signup.spec.ts:30:3
+[cause]: TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;button&#39;, { name: /^sign up$/i })
+
+    at SignupPage.submit (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/signup-page.ts:190:65)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/traveler-signup.spec.ts:31:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/traveler-signup.spec.ts:30:3</pre>
+    <a href="img/2-1.png"><img src="img/2-1.png" alt="Screenshot of AUTH-003 | Traveler can complete the signup process"></a>
+  </section>
+
+  <section>
+    <h2>EXP-002 | Localite creates and publishes an experience</h2>
+    <p class="meta">localite/create-experience.spec.ts · setup</p>
+    
+    <pre>Error: Step &quot;Sign in as localite&quot; failed: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/create-experience.spec.ts:27:3
+[cause]: Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at Session.logInWithForm (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:166:5)
+    at Session.signIn (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:115:5)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/create-experience.spec.ts:28:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/create-experience.spec.ts:27:3</pre>
+    <a href="img/3-1.png"><img src="img/3-1.png" alt="Screenshot of EXP-002 | Localite creates and publishes an experience"></a>
+  </section>
+
+  <section>
+    <h2>GAL-001 | Localite creates a gallery and it appears on the profile</h2>
+    <p class="meta">localite/create-gallery.spec.ts · setup</p>
+    
+    <pre>Error: Step &quot;Sign in as localite&quot; failed: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/create-gallery.spec.ts:23:3
+[cause]: Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at Session.logInWithForm (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:166:5)
+    at Session.signIn (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:115:5)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/create-gallery.spec.ts:24:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/create-gallery.spec.ts:23:3</pre>
+    <a href="img/4-1.png"><img src="img/4-1.png" alt="Screenshot of GAL-001 | Localite creates a gallery and it appears on the profile"></a>
+  </section>
+
+  <section>
+    <h2>AUTH-001 | Login fails with an unregistered email</h2>
+    <p class="meta">auth/login.spec.ts · chromium</p>
+    
+    <pre>Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../pages/auth/login-page.ts:50
+
+  48 |
+  49 |     // Ensure the button is enabled before submitting the form.
+&gt; 50 |     await expect(loginButton).toBeEnabled();
+     |                               ^
+  51 |
+  52 |     // Submit the login form.
+  53 |     await loginButton.click();
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/login.spec.ts:14:3</pre>
+    <a href="img/5-1.png"><img src="img/5-1.png" alt="Screenshot of AUTH-001 | Login fails with an unregistered email"></a>
+  </section>
+
+  <section>
+    <h2>AUTH-002 | Registered user can access the Dashboard</h2>
+    <p class="meta">auth/login.spec.ts · chromium</p>
+    
+    <pre>Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../pages/auth/login-page.ts:50
+
+  48 |
+  49 |     // Ensure the button is enabled before submitting the form.
+&gt; 50 |     await expect(loginButton).toBeEnabled();
+     |                               ^
+  51 |
+  52 |     // Submit the login form.
+  53 |     await loginButton.click();
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/auth/login.spec.ts:30:3</pre>
+    <a href="img/6-1.png"><img src="img/6-1.png" alt="Screenshot of AUTH-002 | Registered user can access the Dashboard"></a>
+  </section>
+
+  <section>
+    <h2>PRF-002 | Localite edits name, bio, and hosted experiences</h2>
+    <p class="meta">localite/edit-profile.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Sign in as localite&quot; failed: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/edit-profile.spec.ts:19:3
+[cause]: Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at Session.logInWithForm (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:166:5)
+    at Session.signIn (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:115:5)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/edit-profile.spec.ts:20:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/edit-profile.spec.ts:19:3</pre>
+    <a href="img/7-1.png"><img src="img/7-1.png" alt="Screenshot of PRF-002 | Localite edits name, bio, and hosted experiences"></a>
+  </section>
+
+  <section>
+    <h2>FOL-001 | Visitor follows a localite by email from the public profile</h2>
+    <p class="meta">localite/follow-localite.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Sign in as localite and get the public profile URL&quot; failed: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/follow-localite.spec.ts:22:3
+[cause]: Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at Session.logInWithForm (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:166:5)
+    at Session.signIn (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:115:5)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/follow-localite.spec.ts:23:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/follow-localite.spec.ts:22:3</pre>
+    <a href="img/8-1.png"><img src="img/8-1.png" alt="Screenshot of FOL-001 | Visitor follows a localite by email from the public profile"></a>
+  </section>
+
+  <section>
+    <h2>SET-002 | Localite edits phone and Bio and changes password</h2>
+    <p class="meta">localite/localite-settings.spec.ts · chromium</p>
+    
+    <pre>Error: No created localite found (testdata/localite/created-localite.json). Run the localite signup test (LOC-001) first: npm run test:setup
+
+  15 |   const localite = await readCreatedLocalite();
+  16 |   if (!localite) {
+&gt; 17 |     throw new Error(
+     |           ^
+  18 |       &#39;No created localite found (testdata/localite/created-localite.json). &#39; +
+  19 |       &#39;Run the localite signup test (LOC-001) first: npm run test:setup&#39;,
+  20 |     );
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/localite-settings.spec.ts:17:11</pre>
+    <a href="img/9-1.png"><img src="img/9-1.png" alt="Screenshot of SET-002 | Localite edits phone and Bio and changes password"></a>
+  </section>
+
+  <section>
+    <h2>PRF-001 | Localite previews profile, follows, shares, and goes back</h2>
+    <p class="meta">localite/preview-profile.spec.ts · chromium</p>
+    
+    <pre>Error: No created experience/gallery recorded for phuonglocalite@yopmail.com. Run the setup tests first (npm run test:setup); they record them in testdata/localite/created-content.json.
+
+  11 |   const { experienceTitle, galleryTitle } = await readCreatedContent(localite.email);
+  12 |   if (!experienceTitle || !galleryTitle) {
+&gt; 13 |     throw new Error(
+     |           ^
+  14 |       `No created experience/gallery recorded for ${localite.email}. ` +
+  15 |       &#39;Run the setup tests first (npm run test:setup); they record them in testdata/localite/created-content.json.&#39;,
+  16 |     );
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/preview-profile.spec.ts:13:11</pre>
+    <a href="img/10-1.png"><img src="img/10-1.png" alt="Screenshot of PRF-001 | Localite previews profile, follows, shares, and goes back"></a>
+  </section>
+
+  <section>
+    <h2>REF-001 | Referral program: referrer earns Referral % of the commission and withdraws it</h2>
+    <p class="meta">localite/referral-program.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Referrer: check Referral History&quot; failed: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/referral-program.spec.ts:61:3
+[cause]: Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at logIn (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/referral-program.spec.ts:38:5)
+    at openReferralAsReferrer (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/referral-program.spec.ts:47:5)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/referral-program.spec.ts:62:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/referral-program.spec.ts:61:3</pre>
+    <a href="img/11-1.png"><img src="img/11-1.png" alt="Screenshot of REF-001 | Referral program: referrer earns Referral % of the commission and withdraws it"></a>
+  </section>
+
+  <section>
+    <h2>PRF-003 | Localite opens and closes Profile Sharing from the profile</h2>
+    <p class="meta">localite/share-profile.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Sign in as localite&quot; failed: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/share-profile.spec.ts:13:3
+[cause]: Error: expect(locator).toBeEnabled() failed
+
+Locator: getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+Expected: enabled
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeEnabled&quot; getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true }) with timeout 10000ms
+  - waiting for getByRole(&#39;button&#39;, { name: &#39;Log In&#39;, exact: true })
+
+    at LoginPage.login (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/auth/login-page.ts:50:31)
+    at Session.logInWithForm (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:166:5)
+    at Session.signIn (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/session.ts:115:5)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/share-profile.spec.ts:14:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/share-profile.spec.ts:13:3</pre>
+    <a href="img/12-1.png"><img src="img/12-1.png" alt="Screenshot of PRF-003 | Localite opens and closes Profile Sharing from the profile"></a>
+  </section>
+
+  <section>
+    <h2>DSH-001 | New traveler dashboard shows no trips, bookings, transactions, notifications, or messages</h2>
+    <p class="meta">traveler/dashboard-after-signup.spec.ts · chromium</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/13-1.png"><img src="img/13-1.png" alt="Screenshot of DSH-001 | New traveler dashboard shows no trips, bookings, transactions, notifications, or messages"></a>
+  </section>
+
+  <section>
+    <h2>EXP-001 | Traveler opens the created experience: wishlist, share, like, and message</h2>
+    <p class="meta">traveler/experience-details.spec.ts · chromium</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/14-1.png"><img src="img/14-1.png" alt="Screenshot of EXP-001 | Traveler opens the created experience: wishlist, share, like, and message"></a>
+  </section>
+
+  <section>
+    <h2>SRCH-001 | Traveler finds the created localite by search</h2>
+    <p class="meta">traveler/search-localite.spec.ts · chromium</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/15-1.png"><img src="img/15-1.png" alt="Screenshot of SRCH-001 | Traveler finds the created localite by search"></a>
+  </section>
+
+  <section>
+    <h2>SET-001 | Traveler edits account details and changes password</h2>
+    <p class="meta">traveler/settings.spec.ts · chromium</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/16-1.png"><img src="img/16-1.png" alt="Screenshot of SET-001 | Traveler edits account details and changes password"></a>
+  </section>
+
+  <section>
+    <h2>STR-001 | Traveler creates, edits, and publishes a story</h2>
+    <p class="meta">traveler/stories.spec.ts · chromium</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/17-1.png"><img src="img/17-1.png" alt="Screenshot of STR-001 | Traveler creates, edits, and publishes a story"></a>
+  </section>
+
+  <section>
+    <h2>WSH-001 | Traveler creates a wishlist and saves an experience to it</h2>
+    <p class="meta">traveler/wishlist.spec.ts · chromium</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/18-1.png"><img src="img/18-1.png" alt="Screenshot of WSH-001 | Traveler creates a wishlist and saves an experience to it"></a>
+  </section>
+
+  <section>
+    <h2>BKG-001 | Traveler books the created experience: 2 paid (one with a promo code) and 2 pending</h2>
+    <p class="meta">flows/booking/01-experience-booking.spec.ts · booking-flow</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/19-1.png"><img src="img/19-1.png" alt="Screenshot of BKG-001 | Traveler books the created experience: 2 paid (one with a promo code) and 2 pending"></a>
+  </section>
+
+  <section>
+    <h2>DSH-002 | Dashboard, My Bookings, and Transactions show the paid and pending bookings</h2>
+    <p class="meta">flows/booking/02-traveler-dashboard-after-bookings.spec.ts · booking-flow</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/20-1.png"><img src="img/20-1.png" alt="Screenshot of DSH-002 | Dashboard, My Bookings, and Transactions show the paid and pending bookings"></a>
+  </section>
+
+  <section>
+    <h2>LBK-001 | Localite sees the traveler bookings, transactions, earnings, and dashboard totals</h2>
+    <p class="meta">flows/booking/03-localite-dashboard-after-bookings.spec.ts · booking-flow</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/21-1.png"><img src="img/21-1.png" alt="Screenshot of LBK-001 | Localite sees the traveler bookings, transactions, earnings, and dashboard totals"></a>
+  </section>
+
+  <section>
+    <h2>CNL-001 | Traveler cancels an Ongoing and a Pending booking; the localite sees them Cancelled</h2>
+    <p class="meta">flows/booking/04-traveler-cancel-booking.spec.ts · booking-flow</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/22-1.png"><img src="img/22-1.png" alt="Screenshot of CNL-001 | Traveler cancels an Ongoing and a Pending booking; the localite sees them Cancelled"></a>
+  </section>
+
+  <section>
+    <h2>LCN-001 | Localite cancels an Ongoing and a Pending booking; the traveler sees them Cancelled</h2>
+    <p class="meta">flows/booking/05-localite-cancel-booking.spec.ts · booking-flow</p>
+    
+    <pre>Error: /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/testdata/traveler/created-traveler.json not found. Run the traveler signup test (AUTH-003) first: $env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup
+
+   at ../data/state/created-traveler.ts:23
+
+  21 | export async function getTravelerAccount(): Promise&lt;TravelerAccount&gt; {
+  22 |   if (!existsSync(createdTravelerPath)) {
+&gt; 23 |     throw new Error(
+     |           ^
+  24 |       `${createdTravelerPath} not found. Run the traveler signup test (AUTH-003) first: ` +
+  25 |       &quot;$env:RUN_SIGNUP_TEST=&#39;true&#39;; npm run test:setup&quot;,
+  26 |     );
+    at getTravelerAccount (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/data/state/created-traveler.ts:23:11)
+    at Object.traveler (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/fixtures/test.ts:113:39)</pre>
+    <a href="img/23-1.png"><img src="img/23-1.png" alt="Screenshot of LCN-001 | Localite cancels an Ongoing and a Pending booking; the traveler sees them Cancelled"></a>
+  </section>
+</body>
+</html>
