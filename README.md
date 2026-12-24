@@ -76,11 +76,11 @@ Tags: `@setup`, `@auth`, `@localite`, `@traveler`, `@booking`, `@signup` (create
 
 | Where | Tests | Runs against | Status |
 |---|---|---|---|
-| `tests/public/` | AUTH-004, AUTH-005, AUTH-006, PRT-001, MCP-001, I18N-001, PAY-001, PRM-001 | dev, no login | verified, run in CI |
-| `tests/seo/` | SEO-001 to SEO-004, MOB-001, REV-001 | prod, GET only (`SEO_BASE_URL`, default https://imerzn.com) | verified; REV-001 skips when no Tripadvisor badge is found |
-| `tests/authed/` and `tests/flows/booking/06-*` | AUTH-007, BKG-002 to BKG-005, EXP-003 to EXP-005, PRT-002, ADM-001 to ADM-003, LOC-002, PRM-002, AFF-001 | dev, logged in | written from the front-end source, **not yet run**; skipped unless `RUN_NEW_AUTHED=true` |
+| `tests/public/` | AUTH-004, AUTH-005, AUTH-006, PRT-001, MCP-001, I18N-001, PAY-001, PRM-001, SOC-001, SOC-002, SOC-003 | dev, no login | verified, run in CI |
+| `tests/seo/` | SEO-001 to SEO-004, MOB-001, REV-001, GA4-001 | prod, GET only (`SEO_BASE_URL`, default https://imerzn.com) | verified; REV-001 skips when no Tripadvisor badge is found |
+| `tests/authed/` and `tests/flows/booking/06-*` | AUTH-007, BKG-002 to BKG-005, EXP-003 to EXP-005, PRT-002, ADM-001 to ADM-003, LOC-002, PRM-002, AFF-001, GA4-002 (inside BKG-001: pays once with the Stripe test card) | dev, logged in | written from the front-end source, **not yet run**; skipped unless `RUN_NEW_AUTHED=true` |
 
-To verify the gated specs: put real logins in `auth.csv`, run the setup tests, then `RUN_NEW_AUTHED=true npx playwright test --grep @authed-new`, fix any selector marked `// UNVERIFIED`, and delete the gate from the specs that pass. PRT-002 also needs `PARTNER_EMAIL` and `PARTNER_PASSWORD`, and AFF-001 needs `AFFILIATE_EMAIL` and `AFFILIATE_PASSWORD`. Dev lacks the Apache and backend rules the SEO checks cover, which is why `tests/seo/` targets prod; those checks send GET requests only and never sign in.
+To verify the gated specs: put real logins in `auth.csv`, run the setup tests, then `RUN_NEW_AUTHED=true npx playwright test --grep @authed-new`, fix any selector marked `// UNVERIFIED`, and delete the gate from the specs that pass. PRT-002 also needs `PARTNER_EMAIL` and `PARTNER_PASSWORD`, and AFF-001 needs `AFFILIATE_EMAIL` and `AFFILIATE_PASSWORD`. SOC-003 is marked `test.fail()` because the Facebook button is silent on dev when the Facebook SDK is blocked; remove the marker once that is fixed. Dev lacks the Apache and backend rules the SEO checks cover, which is why `tests/seo/` targets prod; those checks send GET requests only and never sign in.
 
 ## Writing a test
 
