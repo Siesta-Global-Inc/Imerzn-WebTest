@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test Failures</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px; color: #1f2328; background: #fff; }
+  h1 { font-size: 22px; } h2 { font-size: 18px; margin-bottom: 4px; }
+  .meta { color: #59636e; font-size: 13px; margin-top: 0; }
+  section { border-top: 1px solid #d1d9e0; padding-top: 12px; margin-top: 20px; }
+  pre { background: #f6f8fa; padding: 12px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; }
+  .offline { background: #fff8c5; border: 1px solid #d4a72c; padding: 8px 12px; }
+  img { max-width: 100%; border: 1px solid #d1d9e0; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Playwright test failures</h1>
+<p>Passed: 25 | Failed: 2 | Flaky: 1 | Skipped: 30</p>
+<p class="meta">Screenshots and errors only (passwords masked). The full report with traces is in the run's playwright-report artifact.</p>
+
+  <section>
+    <h2>PRF-002 | Localite edits name, bio, and hosted experiences</h2>
+    <p class="meta">localite/edit-profile.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Edit name, bio, and experiences&quot; failed: expect(locator).not.toHaveValue(expected) failed
+
+Locator: getByRole(&#39;textbox&#39;, { name: /^first name\b/i })
+Expected: not &quot;&quot;
+Timeout: 45000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;not toHaveValue&quot; getByRole(&#39;textbox&#39;, { name: /^first name\b/i }) with timeout 45000ms
+  - waiting for getByRole(&#39;textbox&#39;, { name: /^first name\b/i })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/edit-profile.spec.ts:29:3
+[cause]: Error: expect(locator).not.toHaveValue(expected) failed
+
+Locator: getByRole(&#39;textbox&#39;, { name: /^first name\b/i })
+Expected: not &quot;&quot;
+Timeout: 45000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;not toHaveValue&quot; getByRole(&#39;textbox&#39;, { name: /^first name\b/i }) with timeout 45000ms
+  - waiting for getByRole(&#39;textbox&#39;, { name: /^first name\b/i })
+
+    at EditProfilePage.fillForm (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/localite/edit-profile-page.ts:35:43)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/edit-profile.spec.ts:31:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/localite/edit-profile.spec.ts:29:3</pre>
+    <a href="img/1-1.png"><img src="img/1-1.png" alt="Screenshot of PRF-002 | Localite edits name, bio, and hosted experiences"></a>
+  </section>
+
+  <section>
+    <h2>MOB-001 | Mobile experience page shows a sticky Check Availability bar, hidden on desktop</h2>
+    <p class="meta">seo/mob-001-sticky-cta.spec.ts · seo-prod</p>
+    
+    <pre>Error: Step &quot;Sticky bar visible at the bottom edge&quot; failed: expect(locator).toBeVisible() failed
+
+Locator: locator(&#39;div.d-md-none&#39;).filter({ hasText: &#39;Check Availability&#39; }).filter({ hasText: /from \$/ }).last()
+Expected: visible
+Timeout: 20000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; locator(&#39;div.d-md-none&#39;).filter({ hasText: &#39;Check Availability&#39; }).filter({ hasText: /from \$/ }).last() with timeout 20000ms
+  - waiting for locator(&#39;div.d-md-none&#39;).filter({ hasText: &#39;Check Availability&#39; }).filter({ hasText: /from \$/ }).last()
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/seo/mob-001-sticky-cta.spec.ts:28:3
+[cause]: Error: expect(locator).toBeVisible() failed
+
+Locator: locator(&#39;div.d-md-none&#39;).filter({ hasText: &#39;Check Availability&#39; }).filter({ hasText: /from \$/ }).last()
+Expected: visible
+Timeout: 20000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; locator(&#39;div.d-md-none&#39;).filter({ hasText: &#39;Check Availability&#39; }).filter({ hasText: /from \$/ }).last() with timeout 20000ms
+  - waiting for locator(&#39;div.d-md-none&#39;).filter({ hasText: &#39;Check Availability&#39; }).filter({ hasText: /from \$/ }).last()
+
+    at action (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/seo/mob-001-sticky-cta.spec.ts:29:23)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:20</pre>
+    <a href="img/2-1.png"><img src="img/2-1.png" alt="Screenshot of MOB-001 | Mobile experience page shows a sticky Check Availability bar, hidden on desktop"></a>
+  </section>
+</body>
+</html>
