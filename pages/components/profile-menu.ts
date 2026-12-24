@@ -73,11 +73,11 @@ export class ProfileMenu {
     return this.page.locator('button').getByText('Logout', { exact: true });
   }
 
-  /** Shown once logged out: the header Login link or the login form. */
+  /** Shown once logged out: the header "Sign in / Sign up" (formerly "Login") link or the login form. */
   get loggedOutIndicator(): Locator {
     return this.page
       .getByRole('banner')
-      .getByRole('link', { name: 'Login', exact: true })
+      .getByRole('link', { name: /^(Login|Sign in \/ Sign up)$/ })
       .or(this.page.getByPlaceholder('Please enter your password'));
   }
 

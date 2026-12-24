@@ -1,6 +1,7 @@
 import { readAuthData, withEmailSuffix } from '@data/common/auth-data';
 import { expect, test } from '@fixtures/test';
 import { randomSixDigits } from '@helpers/text';
+import { LOGIN_ERROR_TEXT } from '@pages/auth/login-page';
 
 // These tests are about the login form itself, so they use LoginPage directly (not session.signIn).
 
@@ -16,7 +17,7 @@ test('AUTH-001 | Login fails with an unregistered email', { tag: ['@auth'] }, as
   // Step 2: Verify that the application displays the expected error message.
   const errorMessage = loginPage.getLoginErrorMessage();
   await expect(errorMessage).toBeVisible();
-  await expect(errorMessage).toHaveText('Invalid username or password');
+  await expect(errorMessage).toHaveText(LOGIN_ERROR_TEXT);
 });
 
 test('AUTH-002 | Registered user can access the Dashboard', { tag: ['@auth'] }, async ({
