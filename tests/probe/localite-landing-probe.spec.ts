@@ -34,5 +34,21 @@ test('PROBE-001 | What a localite sees after login (diagnostic, no assertions)',
   await page.waitForTimeout(4_000);
   await show('3 old /guide_detailed_page/<slug> URL');
 
+  // 4: Edit Profile. PRF-002 saw a blank page after clicking it (CI 2026-12-24).
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(`pageerror: ${error.message}`.slice(0, 300)));
+  page.on('console', (message) => { if (message.type() === 'error') problems.push(`console: ${message.text()}`.slice(0, 300)); });
+  page.on('response', (response) => { if (response.status() >= 400) problems.push(`HTTP ${response.status()} ${response.url()}`.slice(0, 300)); });
+  await page.goto(`/guide_detailed_page/${slug}`);
+  const editLink = page.getByRole('link', { name: 'Edit Profile', exact: true });
+  console.info(`[PROBE] Edit Profile link count=${await editLink.count()} href=${(await editLink.first().getAttribute('href').catch(() => null)) ?? 'none'}`);
+  if (await editLink.count()) {
+    await editLink.first().click();
+    await page.waitForTimeout(6_000);
+    console.info(`[PROBE] 4 after Edit Profile url=${page.url()} bodyTextLength=${(await page.locator('body').innerText()).length}`);
+    await show('4 after Edit Profile');
+    console.info(`[PROBE] 4 problems:\n${problems.join('\n') || '(none)'}`);
+  }
+
   expect(true).toBe(true);
 });
