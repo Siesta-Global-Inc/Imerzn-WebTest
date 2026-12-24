@@ -238,6 +238,24 @@ get saveCroppedPictureButton(): Locator {
     }).toPass({ timeout: 30_000 });
   }
 
+  /**
+   * The Create Your Profile form now needs a Bio and a Zipcode (CI 2026-12-24 showed "Bio is required"
+   * and "Zipcode is required" and the form stayed open). Each is filled only when it is shown and empty,
+   * so an older form without them still works. State and City are never changed.
+   */
+  async fillRequiredProfileFields(data: { bio: string; zipcode: string }): Promise<void> {
+    const bio = this.page.getByPlaceholder('Enter your bio');
+    const zipcode = this.page.getByRole('spinbutton', { name: 'Enter your zipcode' });
+    await bio.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
+    if ((await bio.isVisible()) && !(await bio.inputValue())) {
+      await bio.fill(data.bio);
+    }
+    if ((await zipcode.isVisible()) && !(await zipcode.inputValue())) {
+      await zipcode.fill(data.zipcode);
+      await expect(zipcode).toHaveValue(data.zipcode);
+    }
+  }
+
   /** Submit the completed profile. */
   async submitProfile(): Promise<void> {
     // State/City load a few seconds after the form. Submitting before that fails the page's own

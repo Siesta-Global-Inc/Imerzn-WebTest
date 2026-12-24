@@ -42,7 +42,11 @@ test('AUTH-003 | Traveler can complete the signup process', { tag: ['@setup', '@
     await signupPage.saveCroppedProfilePicture();
   });
 
-  // Step 5: Submit the profile.
+  // Step 5: Fill the required Bio and Zipcode (the form rejects an empty one), then submit the profile.
+  await step('Fill the required Bio and Zipcode', async () => {
+    await signupPage.fillRequiredProfileFields({ bio: authData.loginBio, zipcode: authData.localiteZipcode });
+  });
+
   await step('Submit profile', async () => {
     await signupPage.submitProfile();
   });
