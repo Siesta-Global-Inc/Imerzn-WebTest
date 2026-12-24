@@ -52,3 +52,15 @@ test('PROBE-001 | What a localite sees after login (diagnostic, no assertions)',
 
   expect(true).toBe(true);
 });
+
+test('PROBE-002 | What a traveler sees after login (diagnostic, no assertions)', { tag: ['@probe'] }, async ({
+  page, session, traveler,
+}) => {
+  test.setTimeout(120_000);
+  await session.signIn(traveler);
+  await page.waitForTimeout(5_000);
+  const aria = (await page.locator('body').ariaSnapshot()).slice(0, 6000);
+  console.info(`[PROBE2] url=${page.url()}\n[PROBE2] aria:\n${aria}`);
+  console.info(`[PROBE2] banner count=${await page.getByRole('banner').count()} profileImg=${await page.getByRole('banner').getByRole('img', { name: 'Profile' }).count()} anyProfileImg=${await page.getByRole('img', { name: 'Profile' }).count()}`);
+  expect(true).toBe(true);
+});
