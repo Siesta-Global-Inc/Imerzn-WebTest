@@ -30,8 +30,8 @@ test('AUTH-002 | Registered user can access the Dashboard', { tag: ['@auth'] }, 
   await loginPage.open();
   await loginPage.login(loginEmail, loginPassword);
 
-  // Step 2: Verify that login redirects the user to the expected profile page.
-  await expect(page).toHaveURL(/guide_detailed_page/, { timeout: 60_000 });
+  // Step 2: Verify that login lands inside the app: the dashboard (since 2026-12-24) or the profile page (before).
+  await expect(page).toHaveURL(/\/(dashboard|guide_detailed_page)/, { timeout: 60_000 });
 
   // Step 3: Verify that the Dashboard link is visible after successful login.
   await expect(guideProfilePage.dashboardLink).toBeVisible();

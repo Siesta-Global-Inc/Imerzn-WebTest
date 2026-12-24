@@ -12,9 +12,14 @@ export class ProfileMenu {
     return this.page.getByRole('banner').getByRole('link', { name: 'Wishlist', exact: true });
   }
 
-  /** "Dashboard" link in the header, shown only when logged in. */
+  /**
+   * "Dashboard" link, shown only when logged in: in the header on public pages, and (since 2026-12-24,
+   * when login started landing inside the dashboard) in the dashboard's left sidebar.
+   */
   get dashboardLink(): Locator {
-    return this.page.getByRole('banner').getByRole('link', { name: 'Dashboard', exact: true });
+    return this.page.getByRole('banner').getByRole('link', { name: 'Dashboard', exact: true })
+      .or(this.page.getByRole('main').getByRole('link', { name: 'Dashboard', exact: true }))
+      .first();
   }
 
   /** "Referral" in the localite's profile menu. */

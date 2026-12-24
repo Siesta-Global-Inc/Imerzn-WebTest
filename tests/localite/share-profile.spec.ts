@@ -12,6 +12,7 @@ test('PRF-003 | Localite opens and closes Profile Sharing from the profile', { t
   // Step 1: Sign in as the localite (lands on the localite's profile page).
   await step('Sign in as localite', async () => {
     await session.signIn(localite);
+    await guideProfilePage.openOwnProfile();
     await expect(page).toHaveURL(/guide_detailed_page/, { timeout: 60_000 });
     await expect(guideProfilePage.dashboardLink).toBeVisible();
   });

@@ -13,7 +13,22 @@ export class GuideProfilePage {
 
   /** Navigation link shown after a guide signs in. */
   get dashboardLink(): Locator {
-    return this.page.getByRole('link', { name: 'Dashboard' });
+    return this.page.getByRole('link', { name: 'Dashboard' }).first();
+  }
+
+  /**
+   * Open the signed-in localite's own profile page (the one with Share, Preview, Edit, Create buttons).
+   * Login used to land there. Since 2026-12-24 it lands on /dashboard, and the sidebar's "My Profile" link
+   * goes to the public /local-guides/<slug> view, so the slug is read from that link and the owner page
+   * /guide_detailed_page/<slug> (which still works) is opened directly. Does nothing when already there.
+   */
+  async openOwnProfile(): Promise<void> {
+    if (/\/guide_detailed_page\//.test(this.page.url())) return;
+    const myProfile = this.page.getByRole('link', { name: 'My Profile', exact: true }).first();
+    await expect(myProfile).toBeVisible({ timeout: 60_000 });
+    const slug = (await myProfile.getAttribute('href'))?.split('/').filter(Boolean).pop();
+    if (!slug) throw new Error('The My Profile link has no profile slug.');
+    await this.page.goto(`/guide_detailed_page/${slug}`);
   }
 
   /** Opens the experience creation form from the guide profile. */
