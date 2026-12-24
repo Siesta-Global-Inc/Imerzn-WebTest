@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test Failures</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 1100px; padding: 16px; color: #1f2328; background: #fff; }
+  h1 { font-size: 22px; } h2 { font-size: 18px; margin-bottom: 4px; }
+  .meta { color: #59636e; font-size: 13px; margin-top: 0; }
+  section { border-top: 1px solid #d1d9e0; padding-top: 12px; margin-top: 20px; }
+  pre { background: #f6f8fa; padding: 12px; overflow-x: auto; white-space: pre-wrap; font-size: 13px; }
+  .offline { background: #fff8c5; border: 1px solid #d4a72c; padding: 8px 12px; }
+  img { max-width: 100%; border: 1px solid #d1d9e0; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Playwright test failures</h1>
+<p>Passed: 4 | Failed: 6 | Flaky: 0 | Skipped: 0</p>
+<p class="meta">Screenshots and errors only (passwords masked). The full report with traces is in the run's playwright-report artifact.</p>
+
+  <section>
+    <h2>DSH-001 | New traveler dashboard shows no trips, bookings, transactions, notifications, or messages</h2>
+    <p class="meta">traveler/dashboard-after-signup.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Verify Total Trips is 0&quot; failed: expect(locator).toBeVisible() failed
+
+Locator: getByRole(&#39;main&#39;).getByRole(&#39;heading&#39;, { name: &#39;Total Trips&#39; })
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; getByRole(&#39;main&#39;).getByRole(&#39;heading&#39;, { name: &#39;Total Trips&#39; }) with timeout 10000ms
+  - waiting for getByRole(&#39;main&#39;).getByRole(&#39;heading&#39;, { name: &#39;Total Trips&#39; })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/dashboard-after-signup.spec.ts:20:3
+[cause]: Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole(&#39;main&#39;).getByRole(&#39;heading&#39;, { name: &#39;Total Trips&#39; })
+Expected: visible
+Timeout: 10000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; getByRole(&#39;main&#39;).getByRole(&#39;heading&#39;, { name: &#39;Total Trips&#39; }) with timeout 10000ms
+  - waiting for getByRole(&#39;main&#39;).getByRole(&#39;heading&#39;, { name: &#39;Total Trips&#39; })
+
+    at DashboardPage.expectOnDashboard (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/traveler/dashboard-page.ts:40:75)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/dashboard-after-signup.spec.ts:22:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/dashboard-after-signup.spec.ts:20:3</pre>
+    <a href="img/1-1.png"><img src="img/1-1.png" alt="Screenshot of DSH-001 | New traveler dashboard shows no trips, bookings, transactions, notifications, or messages"></a>
+  </section>
+
+  <section>
+    <h2>EXP-001 | Traveler opens the created experience: wishlist, share, like, and message</h2>
+    <p class="meta">traveler/experience-details.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Verify the Create your first wishlist dialog&quot; failed: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;main&#39;).locator(&#39;div&#39;).filter({ has: getByRole(&#39;button&#39;, { name: &#39;Save to Wishlist&#39; }) }).filter({ has: locator(&#39;button.like-thumb&#39;) }).last().getByRole(&#39;button&#39;, { name: &#39;Save to Wishlist&#39; })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/experience-details.spec.ts:42:3
+[cause]: TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;main&#39;).locator(&#39;div&#39;).filter({ has: getByRole(&#39;button&#39;, { name: &#39;Save to Wishlist&#39; }) }).filter({ has: locator(&#39;button.like-thumb&#39;) }).last().getByRole(&#39;button&#39;, { name: &#39;Save to Wishlist&#39; })
+
+    at ExperienceDetailsPage.verifyCreateFirstWishlistDialog (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/traveler/experience-details-page.ts:67:37)
+    at action (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/experience-details.spec.ts:43:33)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:20</pre>
+    <a href="img/2-1.png"><img src="img/2-1.png" alt="Screenshot of EXP-001 | Traveler opens the created experience: wishlist, share, like, and message"></a>
+  </section>
+
+  <section>
+    <h2>SRCH-001 | Traveler finds the created localite by search</h2>
+    <p class="meta">traveler/search-localite.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Search for the localite&quot; failed: expect(locator).toBeVisible() failed
+
+Locator: getByRole(&#39;main&#39;).getByRole(&#39;link&#39;).filter({ has: getByRole(&#39;heading&#39;, { name: &#39;Hoa Nguyen&#39;, exact: true, level: 5 }) })
+Expected: visible
+Timeout: 30000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; getByRole(&#39;main&#39;).getByRole(&#39;link&#39;).filter({ has: getByRole(&#39;heading&#39;, { name: &#39;Hoa Nguyen&#39;, exact: true, level: 5 }) }) with timeout 30000ms
+  - waiting for getByRole(&#39;main&#39;).getByRole(&#39;link&#39;).filter({ has: getByRole(&#39;heading&#39;, { name: &#39;Hoa Nguyen&#39;, exact: true, level: 5 }) })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/search-localite.spec.ts:23:3
+[cause]: Error: expect(locator).toBeVisible() failed
+
+Locator: getByRole(&#39;main&#39;).getByRole(&#39;link&#39;).filter({ has: getByRole(&#39;heading&#39;, { name: &#39;Hoa Nguyen&#39;, exact: true, level: 5 }) })
+Expected: visible
+Timeout: 30000ms
+Error: element(s) not found
+
+Call log:
+  - Expect &quot;toBeVisible&quot; getByRole(&#39;main&#39;).getByRole(&#39;link&#39;).filter({ has: getByRole(&#39;heading&#39;, { name: &#39;Hoa Nguyen&#39;, exact: true, level: 5 }) }) with timeout 30000ms
+  - waiting for getByRole(&#39;main&#39;).getByRole(&#39;link&#39;).filter({ has: getByRole(&#39;heading&#39;, { name: &#39;Hoa Nguyen&#39;, exact: true, level: 5 }) })
+
+    at LocalitesPage.verifyLocaliteDisplayed (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/traveler/localites-page.ts:42:26)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/search-localite.spec.ts:26:25
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/search-localite.spec.ts:23:3</pre>
+    <a href="img/3-1.png"><img src="img/3-1.png" alt="Screenshot of SRCH-001 | Traveler finds the created localite by search"></a>
+  </section>
+
+  <section>
+    <h2>SET-001 | Traveler edits account details and changes password</h2>
+    <p class="meta">traveler/settings.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Edit account details&quot; failed: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByRole(&#39;link&#39;, { name: &#39;Settings&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/settings.spec.ts:30:3
+[cause]: TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByRole(&#39;link&#39;, { name: &#39;Settings&#39;, exact: true })
+
+    at ProfileMenu.openSettings (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/components/profile-menu.ts:49:29)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/settings.spec.ts:31:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/settings.spec.ts:30:3</pre>
+    <a href="img/4-1.png"><img src="img/4-1.png" alt="Screenshot of SET-001 | Traveler edits account details and changes password"></a>
+  </section>
+
+  <section>
+    <h2>STR-001 | Traveler creates, edits, and publishes a story</h2>
+    <p class="meta">traveler/stories.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Create a story&quot; failed: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByRole(&#39;link&#39;, { name: &#39;My Stories&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/stories.spec.ts:25:3
+[cause]: TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByRole(&#39;link&#39;, { name: &#39;My Stories&#39;, exact: true })
+
+    at StoriesPage.openMyStories (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/traveler/stories-page.ts:78:34)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/stories.spec.ts:26:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/stories.spec.ts:25:3</pre>
+    <a href="img/5-1.png"><img src="img/5-1.png" alt="Screenshot of STR-001 | Traveler creates, edits, and publishes a story"></a>
+  </section>
+
+  <section>
+    <h2>WSH-001 | Traveler creates a wishlist and saves an experience to it</h2>
+    <p class="meta">traveler/wishlist.spec.ts · chromium</p>
+    
+    <pre>Error: Step &quot;Create a wishlist&quot; failed: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByRole(&#39;link&#39;, { name: &#39;Wishlist&#39;, exact: true })
+
+
+   at ../helpers/step.ts:17
+
+  15 |       const message = error instanceof Error ? error.message : String(error);
+  16 |       console.error(`[FAILED] ${title}: ${message}`);
+&gt; 17 |       throw new Error(`Step &quot;${title}&quot; failed: ${message}`, { cause: error });
+     |             ^
+  18 |     }
+  19 |   });
+  20 | }
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:17:13
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/wishlist.spec.ts:24:3
+[cause]: TimeoutError: locator.click: Timeout 15000ms exceeded.
+Call log:
+  - waiting for getByRole(&#39;banner&#39;).getByRole(&#39;link&#39;, { name: &#39;Wishlist&#39;, exact: true })
+
+    at ProfileMenu.openWishlist (/home/runner/work/Imerzn-WebTest/Imerzn-WebTest/pages/components/profile-menu.ts:120:29)
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/wishlist.spec.ts:25:5
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/helpers/step.ts:12:14
+    at /home/runner/work/Imerzn-WebTest/Imerzn-WebTest/tests/traveler/wishlist.spec.ts:24:3</pre>
+    <a href="img/6-1.png"><img src="img/6-1.png" alt="Screenshot of WSH-001 | Traveler creates a wishlist and saves an experience to it"></a>
+  </section>
+</body>
+</html>
