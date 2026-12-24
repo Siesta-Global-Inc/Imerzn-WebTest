@@ -61,6 +61,23 @@ test('PROBE-002 | What a traveler sees after login (diagnostic, no assertions)',
   await page.waitForTimeout(5_000);
   const aria = (await page.locator('body').ariaSnapshot()).slice(0, 6000);
   console.info(`[PROBE2] url=${page.url()}\n[PROBE2] aria:\n${aria}`);
+  const snap = async (label: string): Promise<void> => {
+    console.info(`[PROBE3] ${label} url=${page.url()}\n${(await page.locator('body').ariaSnapshot()).slice(0, 5000)}`);
+  };
+  const menuButton = page.getByRole('button', { name: 'Account menu' });
+  console.info(`[PROBE3] Account menu button count=${await menuButton.count()}`);
+  if (await menuButton.count()) {
+    await menuButton.first().click();
+    await page.waitForTimeout(1_500);
+    await snap('A dashboard, after clicking Account menu');
+    await page.keyboard.press('Escape');
+  }
+  await page.goto('/find-tourist-guide');
+  await page.waitForTimeout(4_000);
+  const pubProfile = page.getByRole('banner').getByRole('img', { name: 'Profile' });
+  console.info(`[PROBE3] public page: Profile img count=${await pubProfile.count()} Account menu count=${await menuButton.count()}`);
+  if (await pubProfile.count()) { await pubProfile.first().click(); await page.waitForTimeout(1_500); await snap('B public page, after clicking Profile image'); }
+  else if (await menuButton.count()) { await menuButton.first().click(); await page.waitForTimeout(1_500); await snap('B public page, after clicking Account menu'); }
   console.info(`[PROBE2] banner count=${await page.getByRole('banner').count()} profileImg=${await page.getByRole('banner').getByRole('img', { name: 'Profile' }).count()} anyProfileImg=${await page.getByRole('img', { name: 'Profile' }).count()}`);
   expect(true).toBe(true);
 });
