@@ -6,6 +6,7 @@ import { LoginPage } from '@pages/auth/login-page';
 import { SignupPage } from '@pages/auth/signup-page';
 import { SettingsPage } from '@pages/common/settings-page';
 import { MaintenancePage, SITE_OFFLINE_MESSAGE } from '@pages/components/maintenance-page';
+import { SiteHeader } from '@pages/components/site-header';
 import { autoCloseNewsletterPopup } from '@pages/components/newsletter-popup';
 import { ProfileMenu } from '@pages/components/profile-menu';
 import { CreateExperiencePage } from '@pages/localite/create-experience-page';
@@ -21,6 +22,7 @@ import { ReferralPage } from '@pages/localite/referral-page';
 import { BookExperienceDialog } from '@pages/traveler/book-experience-dialog';
 import { DashboardPage } from '@pages/traveler/dashboard-page';
 import { ExperienceDetailsPage } from '@pages/traveler/experience-details-page';
+import { PartnerPage } from '@pages/public/partner-page';
 import { LocalitesPage } from '@pages/traveler/localites-page';
 import { MyBookingsPage } from '@pages/traveler/my-bookings-page';
 import { PaymentDialog } from '@pages/traveler/payment-dialog';
@@ -40,6 +42,9 @@ interface PageObjects {
   // Login and signup
   loginPage: LoginPage;
   signupPage: SignupPage;
+  // Public pages
+  siteHeader: SiteHeader;
+  partnerPage: PartnerPage;
   // Shared by both roles
   profileMenu: ProfileMenu;
   settingsPage: SettingsPage;
@@ -119,6 +124,8 @@ export const test = base.extend<PageObjects & AccountFixtures>({
   adminUserDetailPage: pageObject(AdminUserDetailPage),
   loginPage: pageObject(LoginPage),
   signupPage: pageObject(SignupPage),
+  siteHeader: pageObject(SiteHeader),
+  partnerPage: pageObject(PartnerPage),
   profileMenu: pageObject(ProfileMenu),
   settingsPage: pageObject(SettingsPage),
   dashboardPage: pageObject(DashboardPage),

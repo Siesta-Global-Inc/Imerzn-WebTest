@@ -21,6 +21,7 @@ test('FOL-001 | Visitor follows a localite by email from the public profile', { 
   let publicProfileUrl = '';
   await step('Sign in as localite and get the public profile URL', async () => {
     await session.signIn(localite);
+    await guideProfilePage.openOwnProfile();
     await expect(page).toHaveURL(/guide_detailed_page/, { timeout: 60_000 });
     await expect(guideProfilePage.dashboardLink).toBeVisible();
     const slug = new URL(page.url()).pathname.split('/').filter(Boolean).pop();

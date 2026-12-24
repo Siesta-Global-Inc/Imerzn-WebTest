@@ -5,16 +5,24 @@ export class ProfileMenu {
   constructor(private readonly page: Page) {}
 
   get profileImage(): Locator {
-    return this.page.getByRole('banner').getByRole('img', { name: 'Profile' });
+    // Public pages show a "Profile" image; inside the dashboard (since 2026-12-24) the header shows an
+    // "Account menu" button instead.
+    const banner = this.page.getByRole('banner');
+    return banner.getByRole('img', { name: 'Profile' }).or(banner.getByRole('button', { name: 'Account menu' })).first();
   }
 
   get wishlistLink(): Locator {
     return this.page.getByRole('banner').getByRole('link', { name: 'Wishlist', exact: true });
   }
 
-  /** "Dashboard" link in the header, shown only when logged in. */
+  /**
+   * "Dashboard" link, shown only when logged in: in the header on public pages, and (since 2026-12-24,
+   * when login started landing inside the dashboard) in the dashboard's left sidebar.
+   */
   get dashboardLink(): Locator {
-    return this.page.getByRole('banner').getByRole('link', { name: 'Dashboard', exact: true });
+    return this.page.getByRole('banner').getByRole('link', { name: 'Dashboard', exact: true })
+      .or(this.page.getByRole('main').getByRole('link', { name: 'Dashboard', exact: true }))
+      .first();
   }
 
   /** "Referral" in the localite's profile menu. */
@@ -73,11 +81,11 @@ export class ProfileMenu {
     return this.page.locator('button').getByText('Logout', { exact: true });
   }
 
-  /** Shown once logged out: the header Login link or the login form. */
+  /** Shown once logged out: the header "Sign in / Sign up" (formerly "Login") link or the login form. */
   get loggedOutIndicator(): Locator {
     return this.page
       .getByRole('banner')
-      .getByRole('link', { name: 'Login', exact: true })
+      .getByRole('link', { name: /^(Login|Sign in \/ Sign up)$/ })
       .or(this.page.getByPlaceholder('Please enter your password'));
   }
 

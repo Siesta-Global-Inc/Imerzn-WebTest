@@ -1,0 +1,21 @@
+Field,Value
+Login Email,<an existing dev TRAVELER account email; used by AUTH-002 and the sign-in checks>
+Login Password,<password of that account>
+Login First Name,<first name on that account>
+Login Last Name,<last name on that account>
+Login Bio,<any short bio text>
+Signup Full Name,<first and last name for new traveler signups, two words>
+Signup Traveler Email,<email used to sign up new travelers; the tests add random digits>
+Signup Phone,<phone number for signup forms>
+Signup Password,<password given to new accounts>
+Signup OTP,<the dev OTP that dev accepts for email and phone verification>
+Traveler New Password,<password the traveler changes to in SET-001>
+Localite New Password,<password the localite changes to in SET-002>
+Follower Email,<email base used to follow a localite; the tests add 6 random digits>
+Signup Localite Email,<email used to sign up new localites>
+Admin Email,<a dev ADMIN portal login (dev.admin.imerzn.com); needed by LOC-001 and ADM-001..003>
+Admin Password,<password of that admin login>
+Localite Profile Picture,<path of an image file to upload>
+Localite Bio,<localite bio text>
+Localite Experiences I Host,<text for the experiences-I-host field>
+Localite Zipcode,<US zip code>

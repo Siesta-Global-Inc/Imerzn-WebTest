@@ -1,6 +1,9 @@
 import { expect, type Page } from '@playwright/test';
 import { MaintenancePage, SITE_OFFLINE_MESSAGE } from '../components/maintenance-page';
 
+/** Login failure text, current wording first. */
+export const LOGIN_ERROR_TEXT = /^(Enter correct credentials|Invalid username or password)$/;
+
 export class LoginPage {
   // Store the browser page so all login actions use the same page.
   constructor(private readonly page: Page) {}
@@ -27,7 +30,7 @@ export class LoginPage {
 
   /**
    * Log in using the provided email and password.
-   * Fill in both fields, then click the Log In button.
+   * Fill in both fields, then click the Sign in button.
    */
   async login(email: string, password: string): Promise<void> {
     // Enter the user's email address.
@@ -40,11 +43,8 @@ export class LoginPage {
       .getByPlaceholder('Please enter your password')
       .fill(password);
 
-    // Find the Log In button by its accessible name.
-    const loginButton = this.page.getByRole('button', {
-      name: 'Log In',
-      exact: true,
-    });
+    // Find the submit button by its accessible name ("Sign in" now; "Log In" before 2026-12-21).
+    const loginButton = this.page.getByRole('button', { name: /^(Sign in|Log In)$/ });
 
     // Ensure the button is enabled before submitting the form.
     await expect(loginButton).toBeEnabled();
@@ -54,12 +54,12 @@ export class LoginPage {
   }
 
   /**
-   * Locate the login error message displayed by the application.
-   * Target the alert title by its text instead of using a dynamic toast ID.
+   * Locate the login error toast. The site now says "Enter correct credentials"; it said
+   * "Invalid username or password" before 2026-12-21. Match by text, not a dynamic toast ID.
    */
   getLoginErrorMessage() {
     return this.page
-      .locator('[data-status="error"] .chakra-alert__title')
-      .filter({ hasText: 'Invalid username or password' });
+      .getByText(LOGIN_ERROR_TEXT)
+      .first();
   }
 }

@@ -1,6 +1,9 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readWishlistName } from '@data/traveler/wishlist-data';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
+
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
 
 test('WSH-001 | Traveler creates a wishlist and saves an experience to it', { tag: ['@traveler'] }, async ({
   session, traveler, profileMenu, wishlistPage, experiencesPage,

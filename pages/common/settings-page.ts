@@ -27,7 +27,8 @@ export class SettingsPage {
   }
 
   get firstNameInput(): Locator {
-    return this.main.getByRole('textbox', { name: 'Enter name' });
+    // The box is named by its label ("First name") since 2026-12; its placeholder is still "Enter name".
+    return this.main.getByRole('textbox', { name: 'First name' }).or(this.main.getByPlaceholder('Enter name', { exact: true }));
   }
 
   get lastNameInput(): Locator {

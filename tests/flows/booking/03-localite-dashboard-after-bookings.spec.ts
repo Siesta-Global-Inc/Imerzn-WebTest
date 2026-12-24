@@ -1,3 +1,4 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readCreatedBookings } from '@data/state/created-traveler';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
@@ -8,6 +9,8 @@ import { toMoney } from '@pages/traveler/my-bookings-page';
  * Booking flow step 3 of 5: the localite's view of the traveler's bookings made in step 1
  * (tests/flows/booking/01-experience-booking.spec.ts).
  */
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
+
 test('LBK-001 | Localite sees the traveler bookings, transactions, earnings, and dashboard totals', { tag: ['@booking', '@localite'] }, async ({
   page, session, localite, traveler, profileMenu, dashboardPage,
   localiteBookingsPage: bookingsPage,

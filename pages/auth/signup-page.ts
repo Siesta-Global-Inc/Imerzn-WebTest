@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { ExperiencesMultiSelect } from '../components/experiences-multi-select';
 
 /** Data required to complete the traveler signup form. */
 export interface SignupFormData {
@@ -121,16 +122,17 @@ export class SignupPage {
       return initialAvailability;
     }
 
+    // Traveler / Localite are tabs on /signup (links before 2026-12-21); Localite is the default.
     await this.page
-      .getByRole('link', { name: 'Traveler', exact: true })
+      .getByRole('tab', { name: 'Traveler', exact: true })
       .click();
 
     return this.availability();
   }
 
-  /** "Sign Up" menu in the header; hovering it reveals Traveler and Localite links. */
-  get headerSignUpMenu(): Locator {
-    return this.page.getByRole('banner').getByText('Sign Up', { exact: true });
+  /** The single guest header link "Sign in / Sign up"; it opens /login. */
+  get headerSignInUpLink(): Locator {
+    return this.page.getByRole('banner').getByRole('link', { name: 'Sign in / Sign up', exact: true });
   }
 
   /** Subtitle confirming the Localite signup form is selected. */
@@ -138,15 +140,15 @@ export class SignupPage {
     return this.page.getByText('Sign up to be a localite.', { exact: true });
   }
 
-  /** Open the home page and choose Sign Up > Localite from the header menu. */
+  /** Open the home page (guest header check), then /signup, and choose the Localite tab. */
   async openLocaliteSignupFromHome(): Promise<void> {
     // The home page's "load" event can hang on third-party scripts, so wait for DOM only.
     await this.page.goto('/', { waitUntil: 'domcontentloaded' });
-    await this.headerSignUpMenu.hover();
-    await this.page
-      .getByRole('banner')
-      .getByRole('link', { name: 'Localite', exact: true })
-      .click();
+    await expect(this.headerSignInUpLink).toBeVisible();
+    // The header link goes to /login, and its "Sign up" link then opens a traveler-only form
+    // without the Traveler/Localite tabs. A fresh /signup shows the tabs, so open it directly.
+    await this.page.goto('/signup', { waitUntil: 'domcontentloaded' });
+    await this.page.getByRole('tab', { name: 'Localite', exact: true }).click();
 
     await expect(this.localiteSignupSubtitle).toBeVisible();
   }
@@ -187,7 +189,7 @@ export class SignupPage {
     }
     await expect(consentCheckbox).toBeChecked();
 
-    await this.page.getByRole('button', { name: /^sign up$/i }).click();
+    await this.page.getByRole('button', { name: /^sign up( with email)?$/i }).click();
   }
 
   /** Enter the OTP code and verify the phone number. */
@@ -235,6 +237,29 @@ get saveCroppedPictureButton(): Locator {
       }
       await expect(this.cropDialog).toBeHidden({ timeout: 5_000 });
     }).toPass({ timeout: 30_000 });
+  }
+
+  /**
+   * The Create Your Profile form now needs a Bio and a Zipcode (CI 2026-12-24 showed "Bio is required"
+   * and "Zipcode is required" and the form stayed open). Each is filled only when it is shown and empty,
+   * so an older form without them still works. State and City are never changed.
+   */
+  async fillRequiredProfileFields(data: { bio: string; zipcode: string; experiences: string[] }): Promise<void> {
+    const bio = this.page.getByPlaceholder('Enter your bio');
+    const zipcode = this.page.getByRole('spinbutton', { name: 'Enter your zipcode' });
+    await bio.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
+    if ((await bio.isVisible()) && !(await bio.inputValue())) {
+      await bio.fill(data.bio);
+    }
+    if ((await zipcode.isVisible()) && !(await zipcode.inputValue())) {
+      await zipcode.fill(data.zipcode);
+      await expect(zipcode).toHaveValue(data.zipcode);
+    }
+    // "Experiences I host" is also required now ("Activity is required"), even for a traveler.
+    const experiences = new ExperiencesMultiSelect(this.page);
+    if ((await experiences.searchBox.isVisible()) && (await experiences.chips.count()) === 0) {
+      await experiences.select(data.experiences);
+    }
   }
 
   /** Submit the completed profile. */

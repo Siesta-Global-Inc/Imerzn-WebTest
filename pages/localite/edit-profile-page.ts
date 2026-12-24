@@ -12,11 +12,11 @@ export class EditProfilePage {
   }
 
   get firstNameInput(): Locator {
-    return this.page.getByRole('textbox', { name: 'First Name', exact: true });
+    return this.page.getByRole('textbox', { name: /^first name\b/i });
   }
 
   get lastNameInput(): Locator {
-    return this.page.getByRole('textbox', { name: 'Last Name', exact: true });
+    return this.page.getByRole('textbox', { name: /^last name\b/i });
   }
 
   get bioInput(): Locator {
@@ -31,7 +31,8 @@ export class EditProfilePage {
   async fillForm(data: EditProfileData): Promise<void> {
     await expect(this.page).toHaveURL(/\/edit-profile\//);
     // Wait for the saved profile to load before overwriting it.
-    await expect(this.firstNameInput).not.toHaveValue('');
+    // The page can stay blank for more than the default 10 s on dev (CI 2026-12-24), so wait longer.
+    await expect(this.firstNameInput).not.toHaveValue('', { timeout: 45_000 });
 
     await this.firstNameInput.fill(data.firstName);
     await this.lastNameInput.fill(data.lastName);

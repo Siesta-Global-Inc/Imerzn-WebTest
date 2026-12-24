@@ -94,7 +94,7 @@ export class Session {
   /** Shown only when signed out: the header Login link or the login form. */
   private get signedOutIndicator(): Locator {
     return this.page
-      .getByRole('banner').getByRole('link', { name: 'Login', exact: true })
+      .getByRole('banner').getByRole('link', { name: /^(Login|Sign in \/ Sign up)$/ })
       .or(this.page.getByPlaceholder('Please enter your password'))
       .first();
   }

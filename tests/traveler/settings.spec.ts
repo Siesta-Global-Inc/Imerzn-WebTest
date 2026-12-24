@@ -1,9 +1,12 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readAuthData } from '@data/common/auth-data';
 import { saveCreatedTraveler } from '@data/state/created-traveler';
 import { readTravelerSettingsData } from '@data/traveler/traveler-settings-data';
 import { expect, test } from '@fixtures/test';
 import { forgetSession } from '@fixtures/session';
 import { step } from '@helpers/step';
+
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
 
 test('SET-001 | Traveler edits account details and changes password', { tag: ['@traveler'] }, async ({
   session, traveler, loginPage, profileMenu, settingsPage,

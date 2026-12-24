@@ -1,4 +1,5 @@
 import { readReferralProgramData } from '@data/localite/referral-program-data';
+import { KNOWN_REF_DATA_NOT_READY, KNOWN_REF_DATA_NOT_READY_REASON } from '@helpers/known-issues';
 import { readBookingData, toSiteDate } from '@data/traveler/booking-data';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
@@ -16,6 +17,8 @@ import { toMoney } from '@pages/traveler/my-bookings-page';
  * It logs in through the login form (not session.signIn) because it switches between three
  * fixed accounts that share one password.
  */
+test.fixme(KNOWN_REF_DATA_NOT_READY, KNOWN_REF_DATA_NOT_READY_REASON);
+
 test('REF-001 | Referral program: referrer earns Referral % of the commission and withdraws it', { tag: ['@localite', '@payment'] }, async ({
   page, loginPage, profileMenu, dashboardPage, referralPage, bookingDialog, paymentDialog,
   experiencesPage: findTouristGuidePage,

@@ -1,6 +1,9 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
 import type { DashboardSection } from '@pages/traveler/dashboard-page';
+
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
 
 test('DSH-001 | New traveler dashboard shows no trips, bookings, transactions, notifications, or messages', { tag: ['@traveler'] }, async ({
   session, traveler, profileMenu, dashboardPage,

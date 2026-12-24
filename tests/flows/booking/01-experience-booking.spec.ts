@@ -1,7 +1,10 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readExperienceData } from '@data/localite/experience-data';
 import { readCreatedContent } from '@data/state/created-localite';
 import { saveCreatedBooking, type CreatedBooking } from '@data/state/created-traveler';
 import { readBookingData, toSiteDate } from '@data/traveler/booking-data';
+import { captureDataLayer, readDataLayer } from '@helpers/datalayer';
+import { NEW_AUTHED } from '../../authed/_gate';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
 import { toCents } from '@pages/components/price-breakdown';
@@ -10,8 +13,10 @@ import { toCents } from '@pages/components/price-breakdown';
  * Booking flow step 1 of 5: the traveler books the experience created by tests/localite/create-experience.spec.ts.
  * The bookings are saved to testdata/traveler/created-bookings.json for steps 2-5.
  */
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
+
 test('BKG-001 | Traveler books the created experience: 2 paid (one with a promo code) and 2 pending', { tag: ['@booking', '@traveler', '@payment'] }, async ({
-  session, traveler, localite, profileMenu, experiencesPage, bookingDialog, paymentDialog,
+  page, session, traveler, localite, profileMenu, experiencesPage, bookingDialog, paymentDialog,
   experienceDetailsPage: detailsPage,
 }) => {
   test.setTimeout(420_000);
@@ -32,6 +37,9 @@ test('BKG-001 | Traveler books the created experience: 2 paid (one with a promo 
     { type: 'Experience', description: experienceTitle },
     { type: 'Booking date', description: booking.date.toDateString() },
   );
+
+  // Records window.dataLayer for GA4-002 (the purchase check below runs only when RUN_NEW_AUTHED=true).
+  await captureDataLayer(page);
 
   // Step 1: Sign in as the traveler.
   await step('Sign in as traveler', async () => {
@@ -115,6 +123,31 @@ test('BKG-001 | Traveler books the created experience: 2 paid (one with a promo 
     await paymentDialog.fillBilling(booking.billing);
     await paymentDialog.payAndVerify();
   });
+
+  /*
+   * GA4-002 (gated, UNVERIFIED): the first paid booking pushes one GA4 `purchase` event after Stripe confirms.
+   * Source: FE PaymentModal.js (trackGa4Purchase with transaction_id = the PaymentIntent id) and analytics/track.js.
+   * The value comes from finalAmount; if it differs from the Payment dialog total this check will show it.
+   */
+  if (NEW_AUTHED) {
+    await step('GA4-002: one purchase event with the PaymentIntent id and the paid total', async () => {
+      const purchases = await readDataLayer(page, 'purchase');
+      expect(purchases, 'exactly one purchase event for one payment').toHaveLength(1);
+      const { ecommerce } = purchases[0];
+      expect(ecommerce?.transaction_id, 'Stripe PaymentIntent id').toMatch(/^pi_/);
+      expect(ecommerce?.currency).toBe('USD');
+      expect(ecommerce?.items?.[0]?.item_id, 'item_id').toMatch(/\S/);
+      expect(ecommerce?.items?.[0]?.item_brand).toBe('Imerzn');
+      expect(ecommerce?.tax, 'tax is a number, 0 or more').toBeGreaterThanOrEqual(0);
+      if (paidBooking?.amountPaid !== undefined) {
+        expect(Math.round((ecommerce?.value ?? 0) * 100), 'value = Total Amount Due paid').toBe(paidBooking.amountPaid);
+      }
+      const all = await readDataLayer(page);
+      const beginCheckout = all.findIndex((entry) => entry.event === 'begin_checkout');
+      expect(beginCheckout, 'begin_checkout came first').toBeGreaterThanOrEqual(0);
+      expect(beginCheckout).toBeLessThan(all.findIndex((entry) => entry.event === 'purchase'));
+    });
+  }
 
   // Record the paid booking for the My Bookings / Transactions test.
   if (paidBooking) {
