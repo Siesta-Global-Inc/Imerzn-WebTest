@@ -5,7 +5,10 @@ export class ProfileMenu {
   constructor(private readonly page: Page) {}
 
   get profileImage(): Locator {
-    return this.page.getByRole('banner').getByRole('img', { name: 'Profile' });
+    // Public pages show a "Profile" image; inside the dashboard (since 2026-12-24) the header shows an
+    // "Account menu" button instead.
+    const banner = this.page.getByRole('banner');
+    return banner.getByRole('img', { name: 'Profile' }).or(banner.getByRole('button', { name: 'Account menu' })).first();
   }
 
   get wishlistLink(): Locator {
