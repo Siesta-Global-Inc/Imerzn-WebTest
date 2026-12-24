@@ -12,11 +12,11 @@ export class EditProfilePage {
   }
 
   get firstNameInput(): Locator {
-    return this.page.getByRole('textbox', { name: 'First Name', exact: true });
+    return this.page.getByRole('textbox', { name: /^first name\b/i });
   }
 
   get lastNameInput(): Locator {
-    return this.page.getByRole('textbox', { name: 'Last Name', exact: true });
+    return this.page.getByRole('textbox', { name: /^last name\b/i });
   }
 
   get bioInput(): Locator {
