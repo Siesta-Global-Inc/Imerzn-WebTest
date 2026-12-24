@@ -4,6 +4,7 @@ import { createSignupFormData, readAuthData } from '@data/common/auth-data';
 import { saveCreatedTraveler } from '@data/state/created-traveler';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
+import { splitList } from '@helpers/text';
 
 /*
  * Setup test (runs after localite signup): creates the traveler that the traveler tests and the booking flow use
@@ -44,7 +45,11 @@ test('AUTH-003 | Traveler can complete the signup process', { tag: ['@setup', '@
 
   // Step 5: Fill the required Bio and Zipcode (the form rejects an empty one), then submit the profile.
   await step('Fill the required Bio and Zipcode', async () => {
-    await signupPage.fillRequiredProfileFields({ bio: authData.loginBio, zipcode: authData.localiteZipcode });
+    await signupPage.fillRequiredProfileFields({
+      bio: authData.loginBio,
+      zipcode: authData.localiteZipcode,
+      experiences: splitList(authData.localiteExperiences),
+    });
   });
 
   await step('Submit profile', async () => {

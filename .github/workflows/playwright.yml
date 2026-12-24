@@ -7,6 +7,10 @@ on:
     branches: [main]
   workflow_dispatch:
     inputs:
+      test_args:
+        description: 'Targeted run: extra playwright arguments, for example --project=setup --project=chromium --grep "LOC-001|PROBE-001". Empty = the full suite.'
+        type: string
+        default: ''
       run_new_authed:
         description: 'Also run the gated logged-in specs (tests tagged @authed-new). GA4-002 and BKG-002 book and pay once with the Stripe test card on dev.'
         type: boolean
@@ -15,6 +19,12 @@ on:
   # UTC, run on the default branch (main), and can start a few minutes late when GitHub is busy.
   schedule:
     - cron: '0 22 * * *'
+
+# A newer push to the same pull request cancels its older, still running full run (they only add load on dev).
+# Manual and scheduled runs are never cancelled by it.
+concurrency:
+  group: playwright-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
@@ -64,6 +74,9 @@ jobs:
           RUN_SIGNUP_TEST: 'true'
           # Manual runs only (Actions > Playwright Tests > Run workflow > run_new_authed). Empty on every other trigger.
           RUN_NEW_AUTHED: ${{ inputs.run_new_authed && 'true' || '' }}
+          # Only a targeted run (test_args set) switches the diagnostic PROBE specs on.
+          RUN_PROBE: ${{ inputs.test_args != '' && 'true' || '' }}
+          TEST_ARGS: ${{ inputs.test_args }}
           # Optional logins for PRT-002 and AFFILIATE specs; those two skip when the secrets are not set.
           PARTNER_EMAIL: ${{ secrets.PARTNER_EMAIL }}
           PARTNER_PASSWORD: ${{ secrets.PARTNER_PASSWORD }}
@@ -74,7 +87,7 @@ jobs:
         # One test at a time (workers: 1 in playwright.config.ts): later tests reuse accounts and
         # content created by earlier ones (testdata/*/created-*.json). Projects run in order:
         # setup (signups, experience, gallery) -> chromium (all other tests) -> booking-flow.
-        run: npx playwright test --workers=1 --reporter=list,html,json
+        run: npx playwright test --workers=1 --reporter=list,html,json $TEST_ARGS
 
       - name: Upload Playwright report
         if: always()

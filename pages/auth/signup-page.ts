@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { ExperiencesMultiSelect } from '../components/experiences-multi-select';
 
 /** Data required to complete the traveler signup form. */
 export interface SignupFormData {
@@ -243,7 +244,7 @@ get saveCroppedPictureButton(): Locator {
    * and "Zipcode is required" and the form stayed open). Each is filled only when it is shown and empty,
    * so an older form without them still works. State and City are never changed.
    */
-  async fillRequiredProfileFields(data: { bio: string; zipcode: string }): Promise<void> {
+  async fillRequiredProfileFields(data: { bio: string; zipcode: string; experiences: string[] }): Promise<void> {
     const bio = this.page.getByPlaceholder('Enter your bio');
     const zipcode = this.page.getByRole('spinbutton', { name: 'Enter your zipcode' });
     await bio.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
@@ -253,6 +254,11 @@ get saveCroppedPictureButton(): Locator {
     if ((await zipcode.isVisible()) && !(await zipcode.inputValue())) {
       await zipcode.fill(data.zipcode);
       await expect(zipcode).toHaveValue(data.zipcode);
+    }
+    // "Experiences I host" is also required now ("Activity is required"), even for a traveler.
+    const experiences = new ExperiencesMultiSelect(this.page);
+    if ((await experiences.searchBox.isVisible()) && (await experiences.chips.count()) === 0) {
+      await experiences.select(data.experiences);
     }
   }
 
