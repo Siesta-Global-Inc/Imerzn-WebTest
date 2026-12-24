@@ -87,7 +87,8 @@ jobs:
         # One test at a time (workers: 1 in playwright.config.ts): later tests reuse accounts and
         # content created by earlier ones (testdata/*/created-*.json). Projects run in order:
         # setup (signups, experience, gallery) -> chromium (all other tests) -> booking-flow.
-        run: npx playwright test --workers=1 --reporter=list,html,json $TEST_ARGS
+        # eval so quotes inside test_args (for example --grep "A|B") are honoured; only repo writers can set it.
+        run: eval "npx playwright test --workers=1 --reporter=list,html,json $TEST_ARGS"
 
       - name: Upload Playwright report
         if: always()
