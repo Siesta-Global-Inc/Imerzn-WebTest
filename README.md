@@ -82,6 +82,19 @@ Tags: `@setup`, `@auth`, `@localite`, `@traveler`, `@booking`, `@signup` (create
 
 To verify the gated specs: put real logins in `auth.csv`, run the setup tests, then `RUN_NEW_AUTHED=true npx playwright test --grep @authed-new`, fix any selector marked `// UNVERIFIED`, and delete the gate from the specs that pass. PRT-002 also needs `PARTNER_EMAIL` and `PARTNER_PASSWORD`, and AFF-001 needs `AFFILIATE_EMAIL` and `AFFILIATE_PASSWORD`. SOC-003 is marked `test.fail()` because the Facebook button is silent on dev when the Facebook SDK is blocked; remove the marker once that is fixed. Dev lacks the Apache and backend rules the SEO checks cover, which is why `tests/seo/` targets prod; those checks send GET requests only and never sign in.
 
+### Verifying the gated specs
+
+```bash
+cp testdata/common/auth.csv.example testdata/common/auth.csv   # then fill in real dev values
+npm run preflight          # which gated specs can run here; prints field names only, never values
+npm run verify:new         # setup if needed, then every @authed-new spec; writes verify-new-report.md
+npm run verify:new:booking # also the booking flow: BKG-001 pays once, then GA4-002 and BKG-002
+```
+
+The report lists each spec's result, its first error line and the selectors its author marked UNVERIFIED. Fix those in the page objects, re-run the spec with `RUN_NEW_AUTHED=true npx playwright test <file>`, then delete its `test.skip(!NEW_AUTHED, ...)` line.
+
+In CI the real `auth.csv` is restored from the `AUTH_CSV_BASE64` secret, so the same specs can run without anyone reading the credentials: **Actions > Playwright Tests > Run workflow > run_new_authed**. Add the repository secrets `PARTNER_EMAIL`, `PARTNER_PASSWORD`, `AFFILIATE_EMAIL` and `AFFILIATE_PASSWORD` to include PRT-002 and AFF-001; without them those two skip.
+
 ## Writing a test
 
 Import `test` and `expect` from `@fixtures/test` (not `@playwright/test`), and ask for what the test needs by name:

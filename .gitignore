@@ -47,3 +47,8 @@ results.json
 
 # Saved logins reused by fixtures/session.ts (they hold login tokens)
 .auth/
+
+# Output of npm run verify:new
+verify-new-results.json
+verify-new-booking.json
+verify-new-report.md

@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_new_authed:
+        description: 'Also run the gated logged-in specs (tests tagged @authed-new). GA4-002 and BKG-002 book and pay once with the Stripe test card on dev.'
+        type: boolean
+        default: false
   # Every day at 05:00 GMT+7 (Vietnam), which is 22:00 UTC the day before. GitHub schedules use
   # UTC, run on the default branch (main), and can start a few minutes late when GitHub is busy.
   schedule:
@@ -57,6 +62,13 @@ jobs:
           BASE_URL: https://dev.imerzn.com
           IMERZN_PASSWORD: ${{ secrets.IMERZN_PASSWORD }}
           RUN_SIGNUP_TEST: 'true'
+          # Manual runs only (Actions > Playwright Tests > Run workflow > run_new_authed). Empty on every other trigger.
+          RUN_NEW_AUTHED: ${{ inputs.run_new_authed && 'true' || '' }}
+          # Optional logins for PRT-002 and AFFILIATE specs; those two skip when the secrets are not set.
+          PARTNER_EMAIL: ${{ secrets.PARTNER_EMAIL }}
+          PARTNER_PASSWORD: ${{ secrets.PARTNER_PASSWORD }}
+          AFFILIATE_EMAIL: ${{ secrets.AFFILIATE_EMAIL }}
+          AFFILIATE_PASSWORD: ${{ secrets.AFFILIATE_PASSWORD }}
           # The JSON reporter writes results.json, used by the Slack summary below.
           PLAYWRIGHT_JSON_OUTPUT_NAME: results.json
         # One test at a time (workers: 1 in playwright.config.ts): later tests reuse accounts and
