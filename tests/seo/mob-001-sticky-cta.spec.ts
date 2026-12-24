@@ -24,7 +24,7 @@ test('MOB-001 | Mobile experience page shows a sticky Check Availability bar, hi
   });
 
   // Step 3: the sticky bar sits on the bottom edge of the viewport.
-  const bar = page.locator('div.d-md-none').filter({ hasText: 'Check Availability' }).filter({ hasText: /from \$/ }).last();
+  const bar = page.locator('div.d-md-none').filter({ hasText: 'Check Availability' }).filter({ hasText: /from\s*[^\d\s]{0,4}\s*\d/ }).last();
   await step('Sticky bar visible at the bottom edge', async () => {
     await expect(bar).toBeVisible({ timeout: 20_000 });
     const box = await bar.boundingBox();

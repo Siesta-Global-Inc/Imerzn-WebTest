@@ -31,7 +31,9 @@ export class EditProfilePage {
   async fillForm(data: EditProfileData): Promise<void> {
     await expect(this.page).toHaveURL(/\/edit-profile\//);
     // Wait for the saved profile to load before overwriting it.
-    // The page can stay blank for more than the default 10 s on dev (CI 2026-12-24), so wait longer.
+    // On dev the page sometimes stays blank (CI 2026-12-24, white screenshot, no form). Give it 20 s, then reload once.
+    const loaded = await this.firstNameInput.waitFor({ state: 'visible', timeout: 20_000 }).then(() => true, () => false);
+    if (!loaded) await this.page.reload();
     await expect(this.firstNameInput).not.toHaveValue('', { timeout: 45_000 });
 
     await this.firstNameInput.fill(data.firstName);
