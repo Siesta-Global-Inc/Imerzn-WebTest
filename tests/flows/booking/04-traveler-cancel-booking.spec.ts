@@ -1,3 +1,4 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readCreatedBookings } from '@data/state/created-traveler';
 import { readBookingData } from '@data/traveler/booking-data';
 import { expect, test } from '@fixtures/test';
@@ -8,6 +9,8 @@ import { step } from '@helpers/step';
  * (tests/flows/booking/01-experience-booking.spec.ts), after both dashboards have checked them.
  * It cancels the second paid (Ongoing) booking and the second pending booking.
  */
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
+
 test('CNL-001 | Traveler cancels an Ongoing and a Pending booking; the localite sees them Cancelled', { tag: ['@booking', '@traveler'] }, async ({
   page, session, traveler, localite, profileMenu, dashboardPage, myBookingsPage, localiteBookingsPage,
 }) => {

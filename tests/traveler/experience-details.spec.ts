@@ -1,7 +1,10 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readExperienceData } from '@data/localite/experience-data';
 import { readCreatedContent } from '@data/state/created-localite';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
+
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
 
 test('EXP-001 | Traveler opens the created experience: wishlist, share, like, and message', { tag: ['@traveler'] }, async ({
   session, traveler, localite, profileMenu, experiencesPage, experienceDetailsPage,

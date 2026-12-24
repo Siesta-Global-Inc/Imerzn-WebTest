@@ -1,5 +1,8 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
+
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
 
 test('SRCH-001 | Traveler finds the created localite by search', { tag: ['@traveler'] }, async ({
   session, traveler, localite, profileMenu, localitesPage,

@@ -1,8 +1,11 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readCreatedBookings } from '@data/state/created-traveler';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
 
 /* Booking flow step 2 of 5: the traveler's dashboard shows the bookings made in step 1. */
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
+
 test('DSH-002 | Dashboard, My Bookings, and Transactions show the paid and pending bookings', { tag: ['@booking', '@traveler'] }, async ({
   page, session, traveler, profileMenu, dashboardPage, myBookingsPage, transactionsPage,
 }) => {

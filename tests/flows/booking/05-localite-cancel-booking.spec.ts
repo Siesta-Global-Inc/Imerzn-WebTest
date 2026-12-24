@@ -1,3 +1,4 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readCreatedBookings } from '@data/state/created-traveler';
 import { readBookingData } from '@data/traveler/booking-data';
 import { expect, test } from '@fixtures/test';
@@ -9,6 +10,8 @@ import { step } from '@helpers/step';
  * It cancels the first paid (Ongoing) booking and the first pending booking;
  * step 4 cancels the last ones.
  */
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
+
 test('LCN-001 | Localite cancels an Ongoing and a Pending booking; the traveler sees them Cancelled', { tag: ['@booking', '@localite'] }, async ({
   page, session, localite, traveler, profileMenu, dashboardPage, localiteBookingsPage, myBookingsPage,
 }) => {

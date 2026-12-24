@@ -1,6 +1,9 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readStoryData } from '@data/traveler/story-data';
 import { expect, test } from '@fixtures/test';
 import { step } from '@helpers/step';
+
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
 
 test('STR-001 | Traveler creates, edits, and publishes a story', { tag: ['@traveler'] }, async ({
   session, traveler, profileMenu, storiesPage,

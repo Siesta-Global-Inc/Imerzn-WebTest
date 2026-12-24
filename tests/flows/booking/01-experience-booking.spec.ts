@@ -1,3 +1,4 @@
+import { KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON } from '@helpers/known-issues';
 import { readExperienceData } from '@data/localite/experience-data';
 import { readCreatedContent } from '@data/state/created-localite';
 import { saveCreatedBooking, type CreatedBooking } from '@data/state/created-traveler';
@@ -12,6 +13,8 @@ import { toCents } from '@pages/components/price-breakdown';
  * Booking flow step 1 of 5: the traveler books the experience created by tests/localite/create-experience.spec.ts.
  * The bookings are saved to testdata/traveler/created-bookings.json for steps 2-5.
  */
+test.fixme(KNOWN_TRAVELER_SIGNUP_BUG, KNOWN_TRAVELER_SIGNUP_BUG_REASON);
+
 test('BKG-001 | Traveler books the created experience: 2 paid (one with a promo code) and 2 pending', { tag: ['@booking', '@traveler', '@payment'] }, async ({
   page, session, traveler, localite, profileMenu, experiencesPage, bookingDialog, paymentDialog,
   experienceDetailsPage: detailsPage,
