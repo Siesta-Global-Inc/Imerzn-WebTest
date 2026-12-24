@@ -24,6 +24,8 @@ Then add **`testdata/common/auth.csv`** (logins, signup data, admin account). It
 | `npm run test:setup` | Only the setup tests (create the localite, traveler, experience, gallery) |
 | `npm run test:localite` / `test:traveler` / `test:auth` | Only tests tagged `@localite` / `@traveler` / `@auth` |
 | `npm run test:booking` | Only the booking flow (steps 1–5, in order) |
+| `npm run test:public` | Logged-out checks on dev: guest header, signup consent, partner form, Claude MCP page, locale pages (`@public`) |
+| `npm run test:seo` | Read-only checks of prod: real 404s, canonicals, robots, sitemaps, merchant feed, mobile sticky CTA (GET only) |
 | `npm run test:no-payment` | Everything except the tests that make a (test) card payment (`@payment`) |
 | `npm run test:ui` | Open Playwright UI mode |
 | `npm run report` | Open the last HTML report |
@@ -69,6 +71,16 @@ Tags: `@setup`, `@auth`, `@localite`, `@traveler`, `@booking`, `@signup` (create
 | | 03 Localite view: bookings, transactions, earnings, dashboard (LBK-001) |
 | | 04 Traveler cancels an Ongoing and a Pending booking (CNL-001) |
 | | 05 Localite cancels an Ongoing and a Pending booking (LCN-001) |
+
+## New scenarios (2026-12)
+
+| Where | Tests | Runs against | Status |
+|---|---|---|---|
+| `tests/public/` | AUTH-004, AUTH-005, AUTH-006, PRT-001, MCP-001, I18N-001 | dev, no login | verified, run in CI |
+| `tests/seo/` | SEO-001 to SEO-004, MOB-001, REV-001 | prod, GET only (`SEO_BASE_URL`, default https://imerzn.com) | verified; REV-001 skips when no Tripadvisor badge is found |
+| `tests/authed/` and `tests/flows/booking/06-*` | AUTH-007, BKG-002 to BKG-005, EXP-003 to EXP-005, PRT-002, ADM-001 to ADM-003 | dev, logged in | written from the front-end source, **not yet run**; skipped unless `RUN_NEW_AUTHED=true` |
+
+To verify the gated specs: put real logins in `auth.csv`, run the setup tests, then `RUN_NEW_AUTHED=true npx playwright test --grep @authed-new`, fix any selector marked `// UNVERIFIED`, and delete the gate from the specs that pass. PRT-002 also needs `PARTNER_EMAIL` and `PARTNER_PASSWORD`. Dev lacks the Apache and backend rules the SEO checks cover, which is why `tests/seo/` targets prod; those checks send GET requests only and never sign in.
 
 ## Writing a test
 

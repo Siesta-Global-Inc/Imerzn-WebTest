@@ -11,6 +11,13 @@ export const env = {
   /** Site under test. */
   baseURL: process.env.BASE_URL ?? 'https://dev.imerzn.com',
 
+  /**
+   * Site for the read-only SEO / AI-discovery checks (tests/seo). Dev does not carry the Apache and
+   * backend rules those checks cover (real 404 status, sitemaps, feeds), so they run against prod
+   * with GET requests only.
+   */
+  seoBaseURL: process.env.SEO_BASE_URL ?? 'https://imerzn.com',
+
   /** Admin portal (used by the localite signup test to verify the new localite). */
   adminBaseURL: process.env.ADMIN_BASE_URL ?? 'https://dev.admin.imerzn.com',
 

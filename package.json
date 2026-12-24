@@ -13,6 +13,8 @@
     "test:localite": "playwright test --grep @localite",
     "test:traveler": "playwright test --grep @traveler",
     "test:booking": "playwright test --project=booking-flow",
+    "test:public": "playwright test --grep @public",
+    "test:seo": "playwright test --project=seo-prod",
     "test:no-payment": "playwright test --grep-invert @payment",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit",
